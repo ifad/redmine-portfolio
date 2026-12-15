@@ -1,6 +1,4 @@
 class PortfolioController < ApplicationController
-  unloadable
-
   layout 'portfolio'
 
   helper :all
