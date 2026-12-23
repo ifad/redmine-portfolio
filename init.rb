@@ -18,8 +18,4 @@ Redmine::Plugin.register :portfolio do
   })
 end
 
-ActiveSupport::Reloader.to_prepare do
-  require 'project'
-
-  Project.send(:include, Portfolio::Redmine::Project)
-end
+::Project.include(Portfolio::Redmine::Project)

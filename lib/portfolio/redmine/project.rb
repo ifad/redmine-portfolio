@@ -70,7 +70,7 @@ module Portfolio
           self.class.portfolio_expire_cache
         end
 
-      module ClassMethods
+      class_methods do
         def portfolio_expire_cache
           av = ActionController::Base.new
 
