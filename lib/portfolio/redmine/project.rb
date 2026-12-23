@@ -35,7 +35,7 @@ module Portfolio
              AND portfolio_name.customized_type = 'Project'
              AND portfolio_name.customized_id   = projects.id
           ]).
-          order("LOWER(COALESCE(NULLIF(portfolio_name.value, ''), projects.name)) ASC")
+          order(Arel.sql("LOWER(COALESCE(NULLIF(portfolio_name.value, ''), projects.name)) ASC"))
         }
 
         after_save :portfolio_expire_cache
